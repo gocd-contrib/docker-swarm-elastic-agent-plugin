@@ -32,6 +32,7 @@ import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.util.*;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.spotify.docker.client.VersionCompare.compareVersion;
@@ -39,6 +40,7 @@ import static org.apache.commons.lang.StringUtils.isBlank;
 
 
 public class Util {
+    private static final Pattern SENSITIVE_NAME = Pattern.compile("TOKEN|KEY|SECRET|PASS|CRED", Pattern.CASE_INSENSITIVE);
     public static final Gson GSON = new GsonBuilder().excludeFieldsWithoutExposeAnnotation().create();
 
     public static String readResource(String resourceFile) {
@@ -99,5 +101,12 @@ public class Util {
 
     public static boolean isEmpty(Collection<?> collection) {
         return collection == null || collection.isEmpty();
+    }
+
+    public static String maskIfSensitive(String name, String value) {
+        if (value == null) {
+            return null;
+        }
+        return SENSITIVE_NAME.matcher(name).find() ? "****" : value.replaceAll("://[^/\\s]+@", "://****@");
     }
 }

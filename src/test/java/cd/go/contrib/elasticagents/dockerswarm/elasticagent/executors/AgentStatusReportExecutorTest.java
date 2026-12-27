@@ -104,7 +104,7 @@ public class AgentStatusReportExecutorTest {
     }
 
     @Test
-    public void shouldNotPrintAutoRegisterKey() throws Exception {
+    public void shouldMaskAutoRegisterKey() throws Exception {
         final Service service = mockedService("elastic-agent-id", "abcd-xyz");
         when(statusReportRequest.getJobIdentifier()).thenReturn(JobIdentifierMother.get());
         when(statusReportRequest.getElasticAgentId()).thenReturn("elastic-agent-id");
@@ -123,7 +123,7 @@ public class AgentStatusReportExecutorTest {
         assertServiceLog(document, "some-logs");
         assertTrue(hasEnvironmentVariable(document, "Foo", "Bar"));
         assertTrue(hasEnvironmentVariable(document, "Baz", null));
-        assertFalse(hasEnvironmentVariable(document, "GO_EA_AUTO_REGISTER_KEY", null));
+        assertTrue(hasEnvironmentVariable(document, "GO_EA_AUTO_REGISTER_KEY", "****"));
     }
 
     @Test

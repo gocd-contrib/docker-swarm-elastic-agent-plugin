@@ -113,7 +113,7 @@ public class DockerServiceElasticAgent {
         agent.command = listToString(taskSpec.containerSpec().command());
         agent.args = listToString(taskSpec.containerSpec().args());
         agent.placementConstraints = listToString(taskSpec.placement().constraints());
-        agent.environments = toMap(taskSpec);
+        agent.environments = maskedEnvironmentVariables(taskSpec);
         agent.hosts = listToString(taskSpec.containerSpec().hosts());
 
         final List<Task> tasks = client.listTasks(Task.Criteria.builder().serviceName(service.id()).build());
@@ -126,19 +126,14 @@ public class DockerServiceElasticAgent {
         return agent;
     }
 
-    private static Map<String, String> toMap(TaskSpec taskSpec) {
+    private static Map<String, String> maskedEnvironmentVariables(TaskSpec taskSpec) {
         final List<String> envFromTask = taskSpec.containerSpec().env();
         Map<String, String> envs = new HashMap<>();
         if (envFromTask != null) {
             for (String env : envFromTask) {
                 final String[] parts = env.split("=", 2);
-                
-                if ("GO_EA_AUTO_REGISTER_KEY".equals(parts[0])) {
-                    continue;
-                }
-
                 if (parts.length == 2) {
-                    envs.put(parts[0], parts[1]);
+                    envs.put(parts[0], Util.maskIfSensitive(parts[0], parts[1]));
                 } else {
                     envs.put(parts[0], null);
                 }

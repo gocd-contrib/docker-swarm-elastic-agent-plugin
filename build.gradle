@@ -21,7 +21,7 @@ apply from: "https://raw.githubusercontent.com/gocd/gocd-plugin-gradle-task-help
 
 gocdPlugin {
     id = 'cd.go.contrib.elastic-agent.docker-swarm'
-    pluginVersion = '6.0.0'
+    pluginVersion = '6.0.1'
     goCdVersion = '22.1.0'
     name = 'GoCD Docker Swarm Elastic Agents'
     description = 'Docker Swarm Based Elastic Agent Plugins for GoCD'
