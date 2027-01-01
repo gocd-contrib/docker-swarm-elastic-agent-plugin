@@ -76,7 +76,7 @@ dependencies {
     }
     implementation 'com.spotify:docker-client:8.16.0'
 
-    implementation 'joda-time:joda-time:2.15.1'
+    implementation 'joda-time:joda-time:2.15.2'
     implementation 'org.freemarker:freemarker:2.3.35'
 
     // Control/upgrade Spotify docker-client transitive dependencies
